@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boxbox</title>
+<style>
+:root { color-scheme: light dark; }
+body {
+  margin: 0; height: 100vh; display: grid; place-content: center; justify-items: center; gap: 12px; text-align: center; word-break: keep-all;
+  font: 14px/1.5 -apple-system, "Apple SD Gothic Neo", sans-serif; background: light-dark(#f4f8ff, #111724); color: light-dark(#14203a, #e6ebf5);
+}
+h1 { margin: 0; font-size: 20px; }
+p { margin: 0; color: light-dark(#4d5f80, #a6b4cd); }
+a {
+  margin-top: 8px; padding: 8px 18px; border-radius: 8px; background: light-dark(#1f62e0, #3a6ce0); color: #fff; font-weight: 600;
+  text-decoration: none; cursor: default; user-select: none;
+}
+a:focus-visible { outline: 2px solid light-dark(#14203a, #e6ebf5); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<h1>Boxbox 서비스에 연결하지 못함</h1>
+<p id="state" role="status">서비스가 켜지면 작업 화면이 자동으로 열립니다.</p>
+<a href="/retry" role="button">다시 시도</a>
+<script>
+const state = document.getElementById("state"), usual = state.textContent;
+let timer = 0;
+document.querySelector("a").addEventListener("click", () => {
+  clearTimeout(timer);
+  state.textContent = "연결하는 중…";
+  timer = setTimeout(() => { state.textContent = usual; }, 1000);
+});
+</script>
+</body>
+</html>

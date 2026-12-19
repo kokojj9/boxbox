@@ -1,0 +1,25 @@
+[package]
+name = "boxbox"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+clap = { version = "4.6", features = ["derive"] }
+fancy-regex = "0"
+libc = "0.2"
+quick-xml = "0.42"
+regex = "1.13"
+rusqlite = { version = "0.44", features = ["bundled"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+sha2 = "0.11"
+similar = "2"
+tar = "0.4"
+
+[profile.release]
+debug = 1
+
+[lints.clippy]
+# 첫머리의 형식 설명은 칸을 맞춘 글이다.
+doc_overindented_list_items = "allow"
+doc_lazy_continuation = "allow"

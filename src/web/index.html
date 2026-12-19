@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boxbox</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<aside id="side">
+  <header>
+    <h1><a id="overview" href="#">Boxbox</a></h1>
+  </header>
+  <div id="rail"></div>
+</aside>
+<aside id="panel" aria-label="작업 목록"></aside>
+<div id="stage">
+  <p id="notice" role="status" hidden></p>
+  <main id="main"></main>
+</div>
+<dialog id="form" aria-labelledby="form-title">
+  <form method="dialog">
+    <h2 id="form-title">새 작업</h2>
+    <label>프로젝트<select name="project" required></select></label>
+    <fieldset>
+      <legend>종류</legend>
+      <label class="choice"><input type="radio" name="kind" value="fix" checked><span><b>수정</b> 증상을 적으면 원인을 찾아 고치고 검사와 검토까지 진행</span></label>
+      <label class="choice"><input type="radio" name="kind" value="check"><span><b>확인</b> 앱을 띄워 정상 동작하는지 검사만 진행</span></label>
+    </fieldset>
+    <label>대상 커밋이나 브랜치<input name="revision" value="develop" required autocomplete="off" spellcheck="false"></label>
+    <label id="symptom">증상<textarea name="symptom" rows="6" placeholder="예: 상품 검색에서 쪽을 101로 넘기면 오류 대신 빈 목록이 나옴"></textarea></label>
+    <p class="hint">결과는 소스 사본에만 남습니다. 저장소에 커밋하지 않습니다.</p>
+    <p id="form-error" role="alert"></p>
+    <div class="actions"><button type="button" id="cancel">취소</button><button type="submit" class="main">시작</button></div>
+  </form>
+</dialog>
+<script src="/app.js"></script>
+</body>
+</html>

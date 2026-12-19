@@ -1,0 +1,6 @@
+target/
+__pycache__/
+.DS_Store
+# 업무 기록. 저장소에 올리지 않는다.
+.claude/
+docs/
